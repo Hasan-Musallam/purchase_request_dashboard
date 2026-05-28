@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>داشبورد طلبات الشراء — RPO</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR NAVIGATION -->
+<aside class="sidebar" id="app-sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-logo" onclick="toggleMobileSidebar()" style="cursor: pointer;" title="تبديل القائمة">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </div>
+    <div class="brand-name">داشبورد طلبات الشراء</div>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <ul>
+      <li class="nav-divider">الرئيسية</li>
+      <li class="nav-item active" onclick="switchTab('list', this)" id="nav-list">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9"></rect>
+            <rect x="14" y="3" width="7" height="5"></rect>
+            <rect x="14" y="12" width="7" height="9"></rect>
+            <rect x="3" y="16" width="7" height="5"></rect>
+          </svg>
+        </span>
+        <span class="nav-text">لوحة التحكم</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('stats', this)" id="nav-stats">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+        </span>
+        <span class="nav-text">الإحصائيات والتحليلات</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('upload', this)" id="nav-upload">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </span>
+        <span class="nav-text">استيراد من Excel</span>
+      </li>
+      
+      <li class="nav-divider">المتابعة والتواصل</li>
+      <li class="nav-item" onclick="toggleActivitiesDrawer()" id="nav-activities">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="nav-text">آخر النشاطات والمتابعة</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('calendar', this)" id="nav-calendar">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </span>
+        <span class="nav-text">جدول المتابعة</span>
+      </li>
+      <li class="nav-item" onclick="notify('لا توجد تنبيهات جديدة في الوقت الحالي')">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </span>
+        <span class="nav-text">التنبيهات المباشرة</span>
+        <span class="nav-badge">3</span>
+      </li>
+      <li class="nav-item" onclick="notify('الإعدادات مقفلة كجزء من النسخة التجريبية')">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </span>
+        <span class="nav-text">إعدادات النظام</span>
+      </li>
+    </ul>
+  </nav>
+  
+  <div class="sidebar-user">
+    <div class="user-avatar-wrap">
+      <img src="./avatar.png" alt="Eng Hassan" class="user-avatar">
+      <span class="user-status-dot"></span>
+    </div>
+    <div class="user-info">
+      <div class="user-name">م. حسن</div>
+      <div class="user-role">مدير المشروع</div>
+    </div>
+    <div class="user-action" onclick="notify('تم تسجيل الخروج بنجاح')" title="تسجيل الخروج">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+      </svg>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT WORKSPACE -->
+<main class="main-workspace">
+  
+  <!-- APP BAR -->
+  <header class="app-bar">
+    <div class="app-title-area">
+      <div class="app-breadcrumb">الرئيسية / داشبورد المتابعة الفنية للمشتريات</div>
+      <h1 class="app-title" id="page-display-title">نظرة عامة على طلبات الشراء</h1>
+    </div>
+    <div class="app-actions">
+
+
+      <button class="btn btn-sm" onclick="exportExcel()">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--success)">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        تصدير Excel
+      </button>
+      
+      <button class="btn btn-sm" onclick="exportCSV()">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--info)">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        تصدير CSV
+      </button>
+
+      <button class="btn btn-sm btn-primary" onclick="openModal()">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        إضافة طلب شراء
+      </button>
+    </div>
+  </header>
+
+  
+
+  <!-- TAB content: LIST & DASHBOARD -->
+  <div id="tab-list" class="tab-content-panel">
+    <!-- METRICS BAR -->
+    <section class="metrics-grid" id="metrics-container" style="margin-bottom: 1.5rem;"></section>
+
+    <!-- MAIN DATA CARD (Table) — Full width, no split-grid -->
+    <div class="custom-card">
+      <div class="card-header">
+        <h3 class="card-title">
+          <span class="card-title-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="9" y1="9" x2="15" y2="9"></line>
+              <line x1="9" y1="13" x2="15" y2="13"></line>
+              <line x1="9" y1="17" x2="15" y2="17"></line>
+            </svg>
+          </span>
+          قائمة وجدول المتابعة للطلبات
+        </h3>
+        <button class="btn btn-sm" onclick="clearAllFilters()">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+          </svg>
+          مسح كل الفلاتر
+        </button>
+      </div>
+
+      <div class="table-toolbar">
+        <div class="search-wrapper">
+          <span class="search-icon">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input class="search-input" type="text" id="global-search" placeholder="بحث شامل وسريع في كل تفاصيل الجدول..." oninput="renderTable()">
+        </div>
+      </div>
+
+      <div class="tbl-wrapper">
+        <table id="main-table">
+          <thead>
+            <tr class="h-row" id="header-row"></tr>
+            <tr class="f-row" id="filter-row"></tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+      <div class="pagination-area" id="pagination"></div>
+    </div>
+
+  </div>
+
+  <!-- TAB content: UPLOAD -->
+  <div id="tab-upload" class="tab-content-panel" style="display:none">
+    <div class="custom-card">
+      <div class="card-header">
+        <h3 class="card-title">
+          <span class="card-title-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.2 15c.7-1.3 1-2.8 1-4.4C22.2 5 17.2 0 11.2 0S.2 5 .2 10.6c0 1.6.3 3.1 1 4.4"></path>
+              <path d="M16 19h6"></path>
+              <path d="M2 19h6"></path>
+              <polyline points="8 12 12 16 16 12"></polyline>
+              <line x1="12" y1="4" x2="12" y2="16"></line>
+            </svg>
+          </span>
+          رفع وتحديث البيانات باستخدام ملف Excel
+        </h3>
+      </div>
+      
+      <!-- Current Records Banner -->
+      <div id="import-status-banner" style="margin-bottom:1.25rem; background:linear-gradient(135deg,#fff7ed,#fef3c7); border:1px solid #f59e0b33; border-radius:12px; padding:1rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#92400e;">يوجد حالياً <span id="current-records-count" style="color:#c05621;"></span> سجل في الذاكرة</div>
+            <div style="font-size:11px;color:#b45309;margin-top:2px;">عند الاستيراد يمكنك إضافة بيانات الملف الجديد فوق الحالية، أو استبدال الكل بالجديدة</div>
+          </div>
+        </div>
+        <button onclick="clearAllRecords()" style="background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 4px 12px rgba(220,38,38,0.22);">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>
+          مسح جميع البيانات الحالية
+        </button>
+      </div>
+      
+      <div class="drop-zone-card" id="drop-zone" onclick="document.getElementById('file-inp').click()" ondragover="onDragOver(event)" ondragleave="onDragLeave()" ondrop="onDrop(event)">
+        <input type="file" id="file-inp" accept=".xlsx,.xls,.csv" onchange="handleFile(this.files[0])" style="display:none">
+        <div class="drop-icon">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </div>
+        <div class="drop-title">اسحب وأفلت ملف Excel هنا أو اضغط للاختيار والتصفح</div>
+        <div class="drop-desc">يدعم صيغ .xlsx و .xls و .csv — يقوم بربط الأعمدة تلقائياً بذكاء فائق</div>
+      </div>
+
+      <div id="col-mapping-section" style="display:none; margin-top: 1.5rem;">
+        <div style="background:#f8fafc; border:1px solid var(--border-light); border-radius:var(--r-md); padding:1.5rem">
+          <div style="font-size:14px; font-weight:700; margin-bottom:.5rem">🔗 مطابقة وربط الأعمدة بالملف المرفوع</div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:1.5rem">الأعمدة المكتشفة بالملف: <span id="detected-cols" style="color:var(--primary); font-weight: 700;"></span></p>
+          <div class="tbl-wrapper">
+            <table class="cmt" id="col-map-table"></table>
+          </div>
+          <div style="margin-top:1.5rem; display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+            <button class="btn" onclick="cancelUpload()">إلغاء العملية</button>
+            <button class="btn" onclick="applyMapping(false)" style="border-color:#3b82f6; color:#3b82f6; font-weight:700;">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              إضافة للبيانات الحالية
+            </button>
+            <button class="btn btn-primary" onclick="applyMapping(true)">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-3.34"></path></svg>
+              استبدال ومسح القديم
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB content: STATS -->
+  <div id="tab-stats" class="tab-content-panel" style="display:none">
+    
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title-bar">
+          <span class="chart-title-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              <path d="M2 12h20"></path>
+            </svg>
+          </span>
+          توزيع الحالات الإجمالي للمشتريات
+        </div>
+        <div class="chart-container-box">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title-bar">
+          <span class="chart-title-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </span>
+          إجمالي الطلبات موزعة حسب المواقع
+        </div>
+        <div class="chart-container-box">
+          <canvas id="siteChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title-bar">
+          <span class="chart-title-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </span>
+          حجم تدفق الطلبات الشهري المتراكم
+        </div>
+        <div class="chart-container-box">
+          <canvas id="monthChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card" style="display: flex; flex-direction: column;">
+        <div class="chart-title-bar">
+          <span class="chart-title-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </span>
+          أهم الرؤى والمؤشرات (Key Insights)
+        </div>
+        <div class="insights-grid" id="siteCardsContainer">
+          <!-- Cards will be generated via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Engineer Workload Chart — Full Width -->
+    <div class="chart-card" style="margin-top: 1.25rem;">
+      <div class="chart-title-bar">
+        <span class="chart-title-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </span>
+        ضغط العمل وحجم الطلبات لكل مهندس مسؤول
+      </div>
+      <div class="chart-container-box" style="height: 260px;">
+        <canvas id="engineerChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TAB content: CALENDAR -->
+  <div id="tab-calendar" class="tab-content-panel" style="display:none; height: 100%; flex-direction: column;">
+    <div class="custom-card" style="flex: 1; display: flex; flex-direction: column; padding: 1.5rem; background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px);">
+      <div id="calendar" style="flex: 1;"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL ADD/EDIT -->
+<div class="modal-overlay" id="modal-bg">
+  <div class="modal-dialog">
+    <div class="modal-hdr">
+      <div class="modal-title-txt" id="modal-title-txt">إضافة طلب شراء جديد</div>
+      <button class="btn btn-sm btn-circle" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-section-title">📌 البيانات الأساسية للطلب</div>
+      <div class="form-field"><label>رقم طلب الشراء *</label><input type="text" id="f-po" placeholder="PO-2026-001"></div>
+      <div class="form-field"><label>رقم الطلب على GRACE</label><input type="text" id="f-grace" placeholder="GR-12345"></div>
+      <div class="form-field"><label>تاريخ الطلب</label><input type="date" id="f-date"></div>
+      <div class="form-field"><label>الموقع</label><input type="text" id="f-site" placeholder="اسم الموقع التابع للمشروع"></div>
+      <div class="form-field"><label>المهندس المسؤول</label><input type="text" id="f-eng" placeholder="اسم المهندس المسؤول"></div>
+      <div class="form-field"><label>حالة الطلب الحالية</label>
+        <select id="f-status">
+          <option>موافق عليه</option>
+          <option>مكتملة</option>
+          <option>قيد المراجعة</option>
+          <option>بانتظار الموافقة</option>
+          <option>مرفوض</option>
+          <option>ملغية</option>
+          <option>سبب متعلق من قسم اخر</option>
+        </select>
+      </div>
+      <div class="form-field full-width"><label>البيان والوصف التفصيلي</label><textarea id="f-desc" placeholder="يرجى كتابة وصف وتفاصيل الطلب والمعدات المطلوبة..."></textarea></div>
+
+      <div class="form-section-title"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle; margin-left:4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> جدول وتواريخ المتابعة</div>
+      <div class="form-field"><label>تاريخ استلام م. حسن</label><input type="date" id="f-d1"></div>
+      <div class="form-field"><label>تاريخ موافقة م. حسن</label><input type="date" id="f-d2"></div>
+      <div class="form-field"><label>تاريخ استلام المشتريات</label><input type="date" id="f-d3"></div>
+      <div class="form-field"><label>تاريخ موافقة المشتريات</label><input type="date" id="f-d4"></div>
+
+      <div class="form-section-title">📝 الملاحظات والتدقيق الفني</div>
+      <div class="form-field full-width"><label>ملاحظات قسم المشتريات</label><textarea id="f-np" placeholder="ملاحظات المشتريات والأسعار والموردين..."></textarea></div>
+      <div class="form-field full-width"><label>الملاحظات المتعلقة بالقسم</label><textarea id="f-nd" placeholder="ملاحظات الإدارة المالية أو الأقسام الفنية الأخرى..."></textarea></div>
+      <div class="form-field full-width"><label>ملاحظات م. حسن الفنية</label><textarea id="f-nh" placeholder="توجيهات واعتمادات المهندس حسن..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">إلغاء وتراجع</button>
+      <button class="btn btn-primary" onclick="saveRecord()">✓ حفظ الطلب</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETAIL PREVIEW -->
+<div class="modal-overlay" id="detail-bg">
+  <div class="modal-dialog detail-dialog">
+    <div class="modal-hdr">
+      <div class="modal-title-txt" id="detail-col-name">تفاصيل الحقل</div>
+      <button class="btn btn-sm btn-circle" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="detail-lbl">المحتوى النصي الكامل:</div>
+    <div class="detail-body-content" id="detail-content"></div>
+  </div>
+</div>
+
+<!-- FLOATING TOAST -->
+<div class="sys-toast" id="notif-toast"></div>
+
+<!-- Floating Toggle Button for Extra Small Screens (<= 480px) -->
+<button class="btn btn-primary mobile-floating-btn" onclick="toggleMobileSidebar()" style="display:none; position:fixed; bottom:20px; right:20px; z-index:1000; border-radius:50%; width:50px; height:50px; padding:0; justify-content:center; align-items:center; box-shadow:0 10px 25px rgba(59, 130, 246, 0.4);">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="3" y1="12" x2="21" y2="12"></line>
+    <line x1="3" y1="6" x2="21" y2="6"></line>
+    <line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</button>
+
+<!-- ACTIVITIES DRAWER OVERLAY -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="toggleActivitiesDrawer()"></div>
+
+<!-- ACTIVITIES DRAWER PANEL -->
+<div class="activities-drawer" id="activities-drawer">
+  <div class="drawer-header">
+    <div class="drawer-title">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </svg>
+      آخر النشاطات والمتابعة
+    </div>
+    <button class="drawer-close-btn" onclick="toggleActivitiesDrawer()" title="إغلاق">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="timeline" id="activities-timeline"></div>
+  </div>
+  <div class="drawer-footer">آخر 8 نشاطات مسجلة في النظام</div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

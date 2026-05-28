@@ -1,0 +1,235 @@
+﻿Row 0 (R=1):
+  A1 : رقم طلب الشراء
+  B1 : رقم الطلب على ال GRACE 
+  C1 : تاريخ الطلب
+  D1 : البيان
+  E1 : الموقع
+  F1 : تاريخ استلام م. حسن
+  G1 : تاريخ موافقة م.حسن
+  H1 : تاريخ استلام المشتريات
+  I1 : تاريخ موافقة المشتريات
+  J1 : المهندس المسؤول
+  K1 : ملاحظات المشتريات
+  L1 : الملاحظات المتعلقة بالقسم
+  M1 : ملاحظات م.حسن 
+  N1 : حالة الطلب 
+Row 1 (R=2):
+  A2 : 1
+  B2 : Req-030126-112621
+  C2 : 3\1\2026
+  D2 : PUMP FOR UC -8 HOSTEL
+  E2 : UC 8
+  F2 : 3\1\2026
+  G2 : 3\1\2026
+  H2 : 3\1\2026
+  I2 : 
+  J2 : محمد البلوي
+  K2 : DONE
+  L2 : 
+  M2 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N2 : مكتملة
+  O2 : 
+Row 2 (R=3):
+  A3 : 2
+  B3 : Req-030126-112639
+  C3 : 3\1\2026
+  D3 : "FOR FG NEW ACCOUNTANT OFFICE
+*LIGHT: PHILPS 60*60CM/6500K /5000LUMEN/ beam angle 87*87/
+*Breaker: 32 amps 
+singe pole c curve /64 three pole c curve /10 amps B curve single pole/20amps c curve single pole.
+*Panel board contain 6 mcb."
+  E3 : FG
+  F3 : 3\1\2026
+  G3 : 10\1\2026
+  H3 : 10\1\2026
+  I3 : 
+  J3 : محمد البلوي
+  K3 : DONE
+  L3 : 
+  M3 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N3 : مكتملة
+Row 3 (R=4):
+  A4 : 3
+  B4 : Req-050126-112779   
+  C4 : 5\1\2026
+  D4 : MAIN GATE FOR FACTPRY
+  E4 : Factory
+  F4 : 5\1\2026
+  G4 : 10\1\2026
+  H4 : 10\1\2026
+  I4 : 
+  J4 :  محمد الصوافطة
+  K4 : DONE
+  L4 : 
+  M4 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N4 : مكتملة
+Row 4 (R=5):
+  A5 : 4
+  B5 : Req-060126-112844
+  C5 : 6\1\2026
+  D5 : Vetoproof cm 745 (insulation material) 
+ To  insulate the remaining part of the clinic's roof
+  E5 : العياده الطبية
+  F5 : 6\1\2026
+  G5 : 10\1\2026
+  H5 : 10\1\2026
+  I5 : 
+  J5 :   عاطف ابو مقرب 
+  K5 : DONE
+  L5 : 
+  M5 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N5 : مكتملة
+Row 5 (R=6):
+  A6 : 5
+  B6 : Req-080126-112946
+  C6 : 8\1\2026
+  D6 : UC-2 HOSTEL FOR CLOTHUS AREA HANGING 
+  E6 : UC-2
+  F6 : 8\1\2026
+  G6 : 10\1\2026
+  H6 : 10\1\2026
+  I6 : 
+  J6 :  محمد الصوافطة
+  K6 : DONE
+  L6 : 
+  M6 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N6 : مكتملة
+Row 6 (R=7):
+  A7 : 6
+  B7 : Req-110126-113033
+  C7 : 11\1\2026
+  D7 : Vetoproof AM763 is a single-component elastomeric
+ water-based waterproofing membrane that has versatile
+ uses for waterproofing in residential and commercial construction
+. The product is available in White & standard colors
+  E7 : العياده الطبية
+  F7 : 11\1\2026
+  G7 :  
+  H7 :  
+  I7 : 
+  J7 :   عاطف ابو مقرب 
+  K7 : DONE
+  L7 : 
+  M7 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N7 : مكتملة
+Row 7 (R=8):
+  A8 : 7
+  B8 : in the medical clinic building
+  C8 : 11\1\2026
+  D8 : 14/1/2026
+  E8 : Req-110126-113052
+  F8 : 11\1\2026
+  G8 :  
+  H8 :  
+  I8 : 
+  J8 : محمد البلوي
+  K8 : DONE
+  L8 : 
+  M8 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N8 : مكتملة
+Row 8 (R=9):
+  A9 : 8
+  B9 : for the thermal system at uc1,uc2,uc3 hostel
+  C9 : 46357
+  D9 : UC 1 \2 3 
+  E9 : Factory
+  F9 : 46357
+  G9 : Req-120126-113088
+  H9 : Req-120126-113088
+  I9 : 
+  J9 : محمد البلوي
+  K9 : DONE
+  L9 : 
+  M9 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N9 : مكتملة
+Row 9 (R=10):
+  A10 : 9
+  B10 : FOR THE FIRE SYSTEM IN THE FACTORY
+  C10 : 46357
+  D10 : 19/1/2026
+  E10 : Factory
+  F10 : 46357
+  G10 :  
+  H10 :  
+  I10 : 
+  J10 : محمد البلوي
+  K10 : DONE
+  L10 : 
+  M10 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N10 : مكتملة
+Row 10 (R=11):
+  A11 : 10
+  B11 : Req-120126-113123
+  C11 : 46357
+  D11 : New kitchen
+  E11 : Factory
+  F11 : 46357
+  G11 : Req-120126-113088
+  H11 : Req-120126-113088
+  I11 : 
+  J11 : Req-120126-113111
+  K11 : DONE
+  L11 : 
+  M11 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N11 : مكتملة
+Row 11 (R=12):
+  A12 : 11
+  B12 : AID BOX PROJECT FOR SAFTEY TEAM 
+FOR UC FACTORY (10 PPE BOX)
+  C12 : محمد الصوافطة
+  D12 : Req-120126-113138
+  E12 : Factory
+  F12 : محمد الصوافطة
+  G12 : Req-120126-113088
+  H12 : Req-120126-113088
+  I12 : 
+  J12 : Req-120126-113111
+  K12 : 13/1/2026
+  L12 : 
+  M12 : SAFTEY ITEM FOR HOSTELS 
+  N12 : ملغية
+Row 12 (R=13):
+  A13 : 12
+  B13 : تم الرفض من قبل الاستاذ رافت
+  C13 : 46235
+  D13 :  تم الإلغاء
+  E13 : Factory
+  F13 : 46235
+  G13 : محمد الصوافطة
+  H13 : محمد الصوافطة
+  I13 : 
+  J13 : محمد البلوي
+  K13 : DONE
+  L13 : 
+  M13 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N13 : مكتملة
+Row 13 (R=14):
+  A14 : 13
+  B14 : Req-080126-112936
+  C14 : 46296
+  D14 :  تم الإلغاء
+  E14 : Factory
+  F14 : 46296
+  G14 : محمد الصوافطة
+  H14 : محمد الصوافطة
+  I14 : 
+  J14 : محمد البلوي
+  K14 : DONE
+  L14 : 
+  M14 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N14 : مكتملة
+Row 14 (R=15):
+  A15 : 14
+  B15 : running item for factorys
+  C15 :  
+  D15 : Req-100126-112967
+  E15 : Factory
+  F15 :  
+  G15 :  
+  H15 :  
+  I15 : 
+  J15 : Req-120126-113111
+  K15 : DONE
+  L15 : 
+  M15 : تمت الموافقة  من سوكيتو وارساله الى المشتريات 
+  N15 : مكتملة
